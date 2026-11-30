@@ -469,6 +469,55 @@ credential, protected-branch, external-review, or materially ambiguous product/
 security blocker, and report the smallest human action required.
 ```
 
+## A sustained architecture goal
+
+Use this prompt for an explicitly requested, multi-round architecture effort.
+Use the slice ledger above as the task pool and progress record. The deep
+modules principle comes from John Ousterhout's
+[A Philosophy of Software Design](https://web.stanford.edu/~ouster/cgi-bin/aposd.php).
+
+```text
+/goal Make this codebase easier to understand and safe to change in parallel.
+Design the target as if this were day one with today's real requirements,
+callers, compatibility obligations, and production constraints. Converge on
+that target through small, behavior-preserving refactors.
+
+Map the real product and its entry points, dependency directions, state owners,
+public contracts, duplicate implementations, and reasons for current deviations.
+Survey UI and design, domain logic, APIs, state, storage and caching, config,
+errors and retries, observability, permissions, shared code, and the toolchain.
+Prioritize the places where a change fans out across unrelated modules or
+several paths can disagree about one business rule.
+
+Give each rule, schema, config value, and piece of state an authoritative owner.
+Prefer one implementation for identical semantics, with explicit compatibility
+for real callers. Group cohesive behavior behind deep modules with small stable
+interfaces and clear dependency direction. Remove unexplained cycles and
+shared mutable state where the evidence supports it. Keep distinct business
+semantics distinct. Apply the deletion test to each layer. Keep it if
+deleting it spreads complexity into callers. Delete it if the complexity
+disappears.
+
+Use a functional core and imperative shell where decisions can be separated from
+effects. Pass required facts into the core and return decisions or state
+transitions that can be tested directly. Keep database, network, clock, and
+filesystem access at the edges while preserving transaction, retry, and
+authority boundaries.
+
+Use an isolated Git worktree and commit each verified batch independently.
+Make product, API, and data compatibility part of the acceptance checks.
+For each slice, trace callers, compare options by total complexity, capture
+a behavior baseline, migrate callers, delete replaced paths, and verify the
+whole affected surface. Seek independent review where the risk warrants it.
+Use types, import rules, or contract tests to enforce proven boundaries when
+existing checks leave a material regression possible.
+
+Keep a progress file and record durable decisions in ADRs. Defer breaking
+migrations and unresolved product or major architectural decisions, then
+continue independent slices with disjoint write sets. Stop at convergence,
+the time budget, or when no high-value slice remains safe to execute.
+```
+
 ## Closing principle
 
 The best cleanup leaves less code to understand, fewer ways to express the same

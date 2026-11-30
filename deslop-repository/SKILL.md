@@ -4,7 +4,7 @@ description: Reduce accidental repository complexity through evidence-led deleti
 license: MIT
 metadata:
   author: paulbalaji
-  version: "1.1.0"
+  version: "1.2.0"
 ---
 
 # De-slop a repository
@@ -23,7 +23,8 @@ For a multi-slice program, issue-writing task, or unfamiliar repository, read
 [the operating guide](references/operating-guide.md) before planning. For a
 narrow cleanup, use the workflow below and read the relevant guide section when
 the task involves CI policy, security boundaries, pull requests, deployment, or
-worktree removal.
+worktree removal. For a sustained architecture effort, use the guide's
+[architecture goal](references/operating-guide.md#a-sustained-architecture-goal).
 
 ## Establish the evidence boundary
 

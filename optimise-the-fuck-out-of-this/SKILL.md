@@ -1,10 +1,10 @@
 ---
 name: optimise-the-fuck-out-of-this
-description: Find and fix performance bottlenecks through runtime evidence, hot-path analysis, structural redesign, and reproducible before/after profiling. Use when asked to aggressively optimise or optimize a codebase, remove sequential async work or contention, improve data layout or database access, or prove scalability under load. An audit or plan stays read-only; implementation requests carry through fixes and measurement.
+description: Find and fix performance bottlenecks through runtime evidence, hot-path analysis, structural redesign, and reproducible before/after profiling. Use when asked to aggressively optimise or optimize a codebase, remove sequential async work or contention, improve data layout or database access, optimise Docker or CI builds, or prove scalability under load. An audit or plan stays read-only; implementation requests carry through fixes and measurement.
 license: MIT
 metadata:
   author: paulbalaji
-  version: "1.1.0"
+  version: "1.2.0"
 ---
 
 # Optimise the fuck out of this
@@ -59,6 +59,8 @@ Read only the references relevant to the target:
   images, responses, artifacts, stored data, or expensive transfers.
 - [Runtime evidence and wide events](references/observability.md) when runtime
   signals are available or instrumentation needs improvement.
+- [Build and image caching](references/builds.md) for Docker layer invalidation,
+  dependency reuse, or container build performance.
 - [Measurement and reporting](references/measurement.md) before designing the
   baseline and comparison experiments.
 - [Presenting improvements](references/reporting.md) before writing results,
@@ -80,15 +82,17 @@ Read only the references relevant to the target:
   paths. Verify consumer support and total encode/transfer/decode cost.
 - Design around access patterns: contiguous storage, compact IDs, hot/cold
   separation, arrays, bitsets, and inline capacity where they pay off.
-- Do not add caches as the performance fix. Inventory existing application
-  caches and target them for removal by improving the underlying design.
-  Remove each superseded cache and its invalidation machinery once equivalent
-  behavior and acceptable load are proven. If removal would break freshness,
+- Prefer removing repeated work to adding application memoization. Inventory
+  existing application caches and target them for removal by improving the
+  underlying design. Remove each superseded cache and its invalidation
+  machinery once equivalent behavior and acceptable load are proven. If removal would break freshness,
   deduplication, availability, or an external budget, explain the dependency and
   the redesign needed; never silently delete a correctness mechanism. Distinguish
   application memoization from durable state, idempotency records, and runtime
   or database-managed caches. Honor an explicit cache-removal request within
   those behavioral constraints and report any unresolved conflict.
+- Reuse build artifacts for matching inputs. Keep package download caches
+  separate from the shipped artifact.
 
 These are strong starting hypotheses. Retain a simpler existing design when
 the experiment disproves the proposed win. Lock-free code, actors, packed bits,
