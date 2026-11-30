@@ -6,6 +6,10 @@ Portable [Agent Skills](https://agentskills.io/) for reliable software work.
 
 ## Available skills
 
+Copy-paste prompts for [Docker build caching](optimise-the-fuck-out-of-this/references/builds.md#copy-paste-prompt),
+[sustained architecture cleanup](deslop-repository/references/operating-guide.md#a-sustained-architecture-goal),
+and [comment cleanup](delete-comment/SKILL.md#copy-paste-prompt).
+
 ### `comprehensive-review`
 
 A harness-agnostic supervisor workflow for comprehensive reviews: choose
@@ -16,6 +20,13 @@ findings with regression checks. Workers can be subagents or other model CLIs;
 sequential passes are a disclosed fallback. Posting and other mutations require
 authorization.
 
+### `delete-comment`
+
+Audit comments in an explicit source scope, remove stale or redundant prose,
+preserve tooling directives and local invariants, and record durable decisions.
+A scoped lint ratchet can prevent new disallowed comments while existing debt
+is retired. Report removable comment-only lines separately from trailing comments.
+
 ### `deslop-repository`
 
 An evidence-first, deletion-led workflow for simplifying mature repositories
@@ -25,8 +36,8 @@ production proof.
 Use it for repository de-slopping programs, dead-path removal, duplicate
 contract consolidation, architectural simplification, or durable cleanup
 guardrails. Its detailed operating guide also includes reusable issue and pull
-request checklists plus a copy-paste prompt for agents that do not support the
-Agent Skills format directly.
+request checklists and copy-paste prompts, including a sustained architecture
+goal.
 
 ### `exact-head-pr-review`
 
@@ -40,9 +51,11 @@ An aggressive, evidence-driven performance workflow: inspect running-service
 signals, eliminate async waterfalls and contention, reduce database over-fetching
 and JSONB costs, improve data layout and allocation, and evaluate AVIF/JPEG XL
 and zstd/Brotli for media and data compression. It favors structural
-fixes over caches and requires reproducible before/after measurements, uncertainty,
-and visualizations. Includes relationship-aware database tests at 10x, 100x, and
-1000x scale plus wide-event logging guidance based on
+fixes over application memoization and requires reproducible before/after
+measurements, uncertainty, and visualizations. The build guide covers Docker
+layer invalidation, warm-rebuild benchmarks, and runtime image validation.
+The skill also covers relationship-aware database tests at 10x, 100x, and 1000x
+scale and wide-event logging guidance based on
 [Logging Sucks](https://loggingsucks.com/).
 
 Its reporting guide defines when to use absolute savings, percentages or speedup
