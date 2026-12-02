@@ -1,10 +1,10 @@
 ---
 name: deslop-repository
-description: Reduce accidental repository complexity through evidence-led deletion, hard cutovers, narrow negative guardrails, exact-head review, and rollout verification. Use when asked to de-slop or remove dead, duplicate, legacy, or overengineered paths and make cleanup durable in an existing codebase. Do not use for ordinary feature development, cosmetic formatting, or a small routine refactor.
+description: Reduce accidental repository complexity through evidence-led cleanup, safe cutovers, and verification. Use to remove dead, duplicate, legacy, or overengineered paths, or for a focused PR review of avoidable complexity.
 license: MIT
 metadata:
   author: paulbalaji
-  version: "1.2.0"
+  version: "1.3.0"
 ---
 
 # De-slop a repository
@@ -25,6 +25,21 @@ narrow cleanup, use the workflow below and read the relevant guide section when
 the task involves CI policy, security boundaries, pull requests, deployment, or
 worktree removal. For a sustained architecture effort, use the guide's
 [architecture goal](references/operating-guide.md#a-sustained-architecture-goal).
+
+## Review a PR for avoidable complexity
+
+Keep the review scoped to the change and the callers it affects. Use this
+check during implementation or at review time:
+
+> Check new paths for reusable code with the same contract. For a simplification
+> finding, cite the changed code and show the concrete cost or drift for a
+> current caller. When proposing reuse, cite the existing implementation and
+> verify compatible defaults, failure handling, and authority.
+
+Prefer a narrow reuse or deletion that keeps the existing behavior. Two paths
+can share a pure helper while keeping separate state, permissions, retries, or
+public contracts. If evidence is missing for a material claim, request the
+exact caller or implementation. Leave style preferences out of the review.
 
 ## Establish the evidence boundary
 
