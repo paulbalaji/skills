@@ -61,6 +61,16 @@ code for the same reason.
   state, concurrency, and repeatable commands/raw results. Distinguish synthetic
   speedups from measured production improvement.
 
+## Production readiness (when exposure or operating conditions change)
+
+- What changes for operators at the intended rollout size? Compare the new
+  workload with shared quotas and the cost of retries across replicas.
+- Which signal would trigger a pause, who receives it and how can they stop
+  or reverse the rollout with queued work and persisted state intact?
+- Keep findings tied to the diff. Record unavailable deployment settings as
+  open questions. Use `production-readiness` if installed and a wider launch
+  assessment is requested.
+
 ## Production evidence (when deployed)
 
 - Rollout timeline, resource and error deltas per build, health signals, logs,

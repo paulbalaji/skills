@@ -66,6 +66,16 @@ and keeps local, modeled and production claims separate.
 Example: `$optimise-the-fuck-out-of-this` on a service or package to find, fix,
 and measure its bottlenecks. Ask for an audit or plan to keep it read-only.
 
+### [`production-readiness`](production-readiness/SKILL.md)
+
+Assess a service before launch or a traffic increase. Get a launch decision,
+the evidence behind it and a prioritised checklist across code, infrastructure
+and operations.
+
+Example: `$production-readiness` assess this API before we open it to public
+traffic. Separate verified limits from assumptions and tell me when to pause
+the rollout.
+
 ### `write-like-paul`
 
 A context-sensitive writing skill that matches Paul Balaji's content judgment as
