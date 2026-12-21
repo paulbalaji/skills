@@ -46,3 +46,15 @@ metrics for acceptance when available.
 Apply this consistently across the requested surface when logging work is
 in scope. Otherwise add only instrumentation needed to resolve a performance
 question; do not turn a focused optimization into an unrelated logging migration.
+
+## Verify alerts affected by the change
+
+When changing telemetry used by an alert, follow the signal through the rule
+to its recipient and runbook. Check that the query still measures the same
+user impact after changes to labels, sampling or request volume. Keep a
+request or trace ID in the diagnostic view so responders can follow a failure
+without putting sensitive event data in the notification.
+
+Use rule tests or historical data to check a healthy interval, a sustained
+breach, missing data and recovery. Report rule evaluation and confirmed
+delivery separately. A passing rule test alone says nothing about routing.
