@@ -1,0 +1,6 @@
+.venv/
+dist/
+__pycache__/
+.wrangler/
+node_modules/
+.cloudflare/
