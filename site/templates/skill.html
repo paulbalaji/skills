@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% from "prompt.html" import prompt %}
+{% block title %}{{ skill.title }}{% endblock %}
+{% block description %}{{ skill.summary }}{% endblock %}
+{% block main %}
+<a class="back" href="/">← All skills</a>
+<section class="intro">
+  <div class="label">{{ skill.group }} {% if skill.version %} / v{{ skill.version }}{% endif %}</div>
+  <h1>{{ skill.title }}</h1>
+  <p>{{ skill.summary }}</p>
+</section>
+<section id="install">
+  <h2>Use this skill</h2>
+  <p>Paste the install prompt into your coding agent.{% if skill.example %} Once installed, try the example in your project.{% endif %}</p>
+  <div class="prompts">
+    {{ prompt('add', 'Install prompt', install) }}
+    {% if skill.example %}{{ prompt('try', 'Example prompt', '$' ~ skill.name ~ ' ' ~ skill.example) }}{% endif %}
+  </div>
+</section>
+<div class="reading">
+  <aside>
+    <a href="{{ repo }}/blob/main/{{ skill.name }}/SKILL.md">SKILL.md ↗</a>
+    {% for id, label in skill.sections %}<a href="#{{ id }}">{{ label }}</a>{% endfor %}
+  </aside>
+  <article>
+    <h2>Skill instructions</h2>
+    {{ skill.content|safe }}
+  </article>
+</div>
+{% endblock %}

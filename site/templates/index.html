@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% from "prompt.html" import prompt %}
+{% block main %}
+<section class="hero">
+  <div>
+    <h1>Agent Skills</h1>
+    <p>Reusable instructions for coding agents. Review a pull request, speed up a build or check if a service is ready to ship.</p>
+  </div>
+  <img src="/stack.svg" width="432" height="264" alt="">
+</section>
+<div class="tools" hidden>
+  <label>
+    <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" stroke="currentColor" stroke-width="1.6" fill="none">
+      <circle cx="8.5" cy="8.5" r="6"/><path d="m13 13 5 5"/>
+    </svg>
+    <input type="search" aria-label="Search skills" placeholder="Search skills" autocomplete="off">
+    <kbd>/</kbd>
+  </label>
+  <div class="filters" role="group" aria-label="Filter skills by category">
+    {% for group in ['All'] + groups %}
+    <button type="button" aria-pressed="{{ 'true' if loop.first else 'false' }}">{{ group }}</button>
+    {% endfor %}
+  </div>
+</div>
+<section aria-label="Skill catalogue">
+  <div class="head">
+    <span aria-live="polite" id="count">{{ skills|length }} skills</span>
+    <span>Category</span>
+    <span>Version</span>
+  </div>
+  {% for skill in skills %}
+  <a class="row" data-description="{{ skill.description }}" href="/{{ skill.name }}/">
+    <span class="number">{{ '%02d'|format(loop.index) }}</span>
+    <div>
+      <h2>{{ skill.name }}</h2>
+      <p>{{ skill.summary }}</p>
+    </div>
+    <span class="category">{{ skill.group }}</span>
+    <span class="version">{% if skill.version %}v{{ skill.version }}{% endif %}</span>
+    <span class="arrow" aria-hidden="true">→</span>
+  </a>
+  {% endfor %}
+  <div class="empty" hidden>No matches. <button type="button">Clear filters</button></div>
+</section>
+<section class="install" id="install">
+  <div><h2>Install skills</h2><p>Paste this prompt into your coding agent to choose which skills to install. Open a skill above to install just that one.</p></div>
+  {{ prompt('choose', 'Install prompt', install) }}
+</section>
+{% endblock %}

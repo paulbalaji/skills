@@ -4,6 +4,8 @@
 
 Portable [Agent Skills](https://agentskills.io/) for reliable software work.
 
+[Browse the catalogue](https://skills.pbio.xyz/) for searchable instructions, install prompts and examples.
+
 ## Available skills
 
 Copy-paste prompts for [Docker build caching](optimise-the-fuck-out-of-this/references/builds.md#copy-paste-prompt),
@@ -99,6 +101,22 @@ Every pull request and push to `main` discovers all `SKILL.md` files and
 validates each skill directory with the pinned official `skills-ref` reference
 library. The workflow fails when no skills are present or any current or future
 skill violates the specification.
+
+## Catalogue
+
+Build the site from the top-level skill directories with Python 3.11 or later.
+
+```sh
+cd site
+python3 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
+.venv/bin/python build.py
+.venv/bin/python -m http.server --bind 127.0.0.1 --directory dist
+```
+
+CI builds the catalogue on each pull request and push to `main`.
+To deploy a verified build, run `npx cf@1.1.0 deploy dist` in `site/`
+with Cloudflare access.
 
 ## License
 
