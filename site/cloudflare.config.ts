@@ -1,6 +1,4 @@
-import { defineConfig } from "cf/config";
-
-export default defineConfig({
+export default {
   worker: {
     name: "pbio-skills",
     compatibilityDate: "2026-12-01",
@@ -9,4 +7,4 @@ export default defineConfig({
     previewUrls: false,
     assets: { htmlHandling: "force-trailing-slash", notFoundHandling: "404-page" },
   },
-});
+};
