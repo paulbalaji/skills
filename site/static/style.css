@@ -93,7 +93,6 @@ article li { margin-bottom: .5em; }
   .tools { align-items: stretch; flex-direction: column; gap: 12px; }
   .row, .head { grid-template-columns: 36px minmax(0,1fr) 16% 12% 24px; }
   .row h2 { font-size: 17px; }
-  .hero { padding: 44px 0; }
 }
 @media (max-width: 700px) {
   body { width: calc(100% - 40px); }
@@ -101,13 +100,8 @@ article li { margin-bottom: .5em; }
   header, nav { gap: 18px; font-size: 14px; }
   header { padding: 14px 0; }
   .button { padding: 8px 14px; }
-  .hero { flex-direction: column; padding: 36px 0 24px; }
-  .hero h1 { font-size: clamp(48px, 13vw, 74px); }
-  .hero p { margin-top: 12px; }
-  .hero img { width: min(80%, 310px); margin: 16px 0 0; }
   .tools { margin-bottom: 20px; }
-  .filters { gap: 0; }
-  .filters button { padding: 9px; font-size: 14px; }
+  .filters button { font-size: 14px; }
   .row { grid-template-columns: auto 1fr 24px; padding: 20px 0; gap: 12px; }
   .row div { grid-column: 1 / 3; }
   .arrow { grid-row: 1 / 3; grid-column: 3; }
@@ -122,4 +116,53 @@ article li { margin-bottom: .5em; }
   .intro { padding: 0 0 36px; }
   .prompt { padding: 14px 16px 18px; }
   article ul, article ol { padding-left: 1.3em; }
+}
+
+/* Leave room for the catalogue, even on short windows. */
+@media (min-width: 701px) {
+  .hero { padding: clamp(16px, 7svh - 28px, 44px) 0; }
+  .hero h1 { font-size: clamp(48px, min(8vw, 11svh), 106px); }
+  .hero img { width: min(39%, 46svh); }
+  .intro h1 { font-size: clamp(40px, min(7vw, 10svh), 80px); }
+}
+@media (max-height: 800px) {
+  header { padding-block: 12px; }
+  .tools { margin-bottom: 16px; }
+  .row { padding-block: 16px; }
+  .hero p, .intro p { font-size: 17px; margin-top: 10px; }
+  .back { margin: 18px 0; }
+  .intro { padding: 10px 0 24px; }
+}
+@media (max-width: 700px) {
+  .hero {
+    display: grid;
+    grid-template-columns: 1fr 28%;
+    align-items: center;
+    gap: 10px 6px;
+    padding: clamp(16px, 3svh, 30px) 0;
+  }
+  .hero div { display: contents; }
+  .hero img { width: 100%; margin: 0; grid-area: 1 / 2; }
+  .hero h1 { font-size: clamp(32px, 10.5vw, 62px); }
+  .hero p { grid-column: 1 / -1; margin: 0; font-size: 16px; }
+  .tools input { font-size: 16px; }
+  .filters { gap: 4px; }
+  .filters button { padding: 9px 7px; }
+}
+@media (max-width: 490px) {
+  .filters { display: grid; grid-template-columns: repeat(3, 1fr); }
+  .filters button { padding: 10px 1px; }
+}
+@media (max-height: 500px) and (min-width: 600px) {
+  .hero { display: flex; flex-direction: row; padding: 12px 0; }
+  .hero div { display: block; }
+  .hero h1 { font-size: 40px; }
+  .hero img { width: min(24%, 40svh); }
+  .hero p { font-size: 16px; margin-top: 8px; }
+  .tools { gap: 6px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .arrow, .number { transition: transform .18s, color .18s; }
+  .row:is(:hover, :focus-visible) .arrow { transform: translateX(5px); }
+  .row:is(:hover, :focus-visible) .number { color: var(--purple); }
 }
