@@ -2,10 +2,12 @@
 import re
 from pathlib import Path
 from shutil import copytree, rmtree
+from textwrap import wrap
 from urllib.parse import urljoin
 
 from jinja2 import Environment, FileSystemLoader, StrictUndefined
 from markdown_it import MarkdownIt
+from resvg_py import svg_to_bytes
 from skills_ref.parser import parse_frontmatter
 
 SITE = Path(__file__).resolve().parent
@@ -101,11 +103,17 @@ def build():
 
     render('index.html', 'index.html', path='/', skills=skills, groups=groups,
            install=' '.join(install.splitlines()))
+    preview = templates.get_template('preview.svg')
     for skill in skills:
         name = skill['name']
         render('skill.html', f'{name}/index.html', path=f'/{name}/', skill=skill,
                install=f'Install the {name} Agent Skill from {REPO}/tree/main/{name} '
                        'using your normal skill installation mechanism. Verify it is discoverable.')
+        svg = preview.render(group=skill['group'],
+                             title=wrap(skill['title'], 16, max_lines=3, placeholder='…'),
+                             summary=wrap(skill['summary'], 42, max_lines=3, placeholder='…'))
+        (DIST / name / 'preview.png').write_bytes(
+            svg_to_bytes(svg_string=svg, resources_dir=str(DIST)))
     render('404.html', '404.html', path='/404.html')
     print(f'Built catalogue and {len(skills)} skill pages in {DIST}')
 
