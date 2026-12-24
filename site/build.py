@@ -94,6 +94,7 @@ def build():
     if DIST.exists():
         rmtree(DIST)
     copytree(SITE / 'static', DIST)
+    (DIST / 'mark.png').write_bytes(svg_to_bytes(svg_path=str(DIST / 'mark.svg'), width=192))
 
     def render(template, target, **data):
         output = DIST / target
