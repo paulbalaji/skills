@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="1200" height="630" font-family="Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, sans-serif">
+  <rect width="1200" height="630" fill="#fbfaf8"/>
+  <image x="656" y="165" width="492" height="300" xlink:href="stack.svg"/>
+  {% set title_height = title|length * 76 %}
+  {% set height = 64 + title_height + summary|length * 37 %}
+  <g transform="translate(52 {{ (630 - height) // 2 }})">
+    <text y="23" font-family="Menlo, Liberation Mono, DejaVu Sans Mono, monospace"
+          font-size="22" fill="#5133d9">skills.pbio.xyz / {{ group }}</text>
+    {% for line in title %}
+    <text y="{{ 112 + loop.index0 * 76 }}" font-size="70" font-weight="700"
+          letter-spacing="-3" fill="#181722">{{ line }}</text>
+    {% endfor %}
+    {% for line in summary %}
+    <text y="{{ 94 + title_height + loop.index0 * 37 }}" font-size="27"
+          letter-spacing="-.5" fill="#53515c">{{ line }}</text>
+    {% endfor %}
+  </g>
+</svg>
