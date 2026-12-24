@@ -1,21 +1,41 @@
 <!doctype html>
-<html lang="en">
+<html lang="en-GB" prefix="og: https://ogp.me/ns# article: https://ogp.me/ns/article#">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{% block title %}Agent Skills{% endblock %} · Paul Balaji</title>
+  {% set page_title %}{% block title %}Agent Skills{% endblock %} · Paul Balaji{% endset -%}
+  {% set image = host ~ (path if skill is defined else '/') ~ 'preview.png' -%}
+  {% set image_alt = (skill.title if skill is defined else 'Agent Skills') ~ ' by Paul Balaji' -%}
+  <title>{{ page_title }}</title>
   <meta name="description" content="{% block description %}Portable instructions for coding agents by Paul Balaji. Browse skills, read their source and copy prompts to install or try them.{% endblock %}">
-  <meta property="og:type" content="{{ 'website' if path == '/' else 'article' }}">
-  <meta property="og:title" content="{{ self.title() }} · Paul Balaji">
+  <meta name="author" content="Paul Balaji">
+  <meta property="og:type" content="{{ 'article' if skill is defined else 'website' }}">
+  <meta property="og:title" content="{{ page_title }}">
   <meta property="og:description" content="{{ self.description() }}">
   <meta property="og:site_name" content="Agent Skills">
+  <meta property="og:locale" content="en_GB">
   <meta property="og:url" content="{{ host }}{{ path }}">
-  <meta property="og:image" content="{{ host }}{{ path if skill is defined else '/' }}preview.png">
+  <meta property="og:logo" content="{{ host }}/mark.png">
+  <meta property="og:image" content="{{ image }}">
+  <meta property="og:image:secure_url" content="{{ image }}">
+  <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="{{ self.title() if skill is defined else 'Agent Skills' }} by Paul Balaji">
+  <meta property="og:image:alt" content="{{ image_alt }}">
+  {% if skill is defined -%}
+  <meta property="article:author" content="https://pbio.xyz/">
+  <meta property="article:section" content="{{ skill.group }}">
+  <meta property="article:tag" content="{{ skill.name }}">
+  {% endif -%}
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@thepaulbalaji">
+  <meta name="twitter:creator" content="@thepaulbalaji">
+  <meta name="twitter:title" content="{{ page_title }}">
+  <meta name="twitter:description" content="{{ self.description() }}">
+  <meta name="twitter:image" content="{{ image }}">
+  <meta name="twitter:image:alt" content="{{ image_alt }}">
   <link rel="canonical" href="{{ host }}{{ path }}">
+  <link rel="apple-touch-icon" href="/mark.png">
   <link rel="icon" href="/mark.svg">
   <link rel="stylesheet" href="/style.css">
   <script src="/site.js" defer></script>
